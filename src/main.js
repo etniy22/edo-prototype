@@ -132,7 +132,7 @@ function filteredDocuments() {
 function rowMenu(doc) {
   if (state.menuFor !== doc.id) return '';
   return `<div class="row-menu ${state.view === 'registry' ? 'row-menu-floating' : ''}" role="menu">
-    <button type="button" role="menuitem" data-action="send-draft" data-id="${doc.id}">${icon('send', 17)}Отправить как черновик</button>
+    ${doc.id === '2' ? '' : `<button type="button" role="menuitem" data-action="send-draft" data-id="${doc.id}">${icon('send', 17)}Отправить как черновик</button>`}
     <button type="button" role="menuitem" data-action="delete-document" data-id="${doc.id}">${icon('trash', 17)}Удалить</button>
     <button type="button" role="menuitem" data-action="change-department" data-id="${doc.id}">${icon('department', 17)}Сменить подразделение</button>
     <button type="button" role="menuitem" data-action="export-archive" data-id="${doc.id}">${icon('archive', 17)}Выгрузить архив документооборота</button>
@@ -396,7 +396,7 @@ function renderRecipientDrawer() {
   const query = state.recipientQuery.trim().toLocaleLowerCase('ru');
   const matches = recipients.filter(recipient => [recipient.name, recipient.uid, recipient.inn, recipient.operator].join(' ').toLocaleLowerCase('ru').includes(query));
   recipientModal.innerHTML = `<div class="recipient-shell">
-    <header class="recipient-header"><div><h2 id="recipient-title">Выбор получателя</h2><p>Выберите контрагента, для которого подготовлен черновик документа</p></div><button class="icon-button" type="button" data-recipient-close aria-label="Закрыть">${icon('close', 19)}</button></header>
+    <header class="recipient-header"><div><h2 id="recipient-title">Отправка черновика</h2><p>Выберите контрагента, для которого подготовлен черновик документа</p></div><button class="icon-button" type="button" data-recipient-close aria-label="Закрыть">${icon('close', 19)}</button></header>
     <div class="recipient-search-wrap"><label class="recipient-search"><span class="sr-only">Поиск получателя</span>${icon('search', 17)}<input id="recipient-search" type="search" value="${esc(state.recipientQuery)}" placeholder="Поиск контрагента" autocomplete="off">${state.recipientQuery ? `<button type="button" data-recipient-clear aria-label="Очистить поиск">${icon('close', 16)}</button>` : ''}</label></div>
     <div class="recipient-list" aria-live="polite">${matches.length ? matches.map(recipientCard).join('') : `<div class="recipient-empty">${icon('search', 26)}<h3>Получатели не найдены</h3><p>Измените запрос или очистите поиск.</p><button class="button button-secondary" type="button" data-recipient-clear>Очистить поиск</button></div>`}</div>
   </div>`;
